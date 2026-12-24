@@ -1,5 +1,5 @@
 import React from 'react'
-import { formatPrice } from '../../utils/formatPrice'
+import { formatPrice } from '../../utils/FormatPrice'
 
 const statusClass = (status = "") => {
     const s = status.toLowerCase();

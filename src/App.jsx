@@ -21,7 +21,7 @@ import Orders from './components/admin/orders/Orders'
 import ProfileLayout from './components/profile/ProfileLayout'
 import Profile from './components/profile/Profile'
 import UserOrders from './components/profile/UserOrders'
-import PrivateRoute from './components/privateRoute'
+import PrivateRoute from './components/PrivateRoute'
 
 function App() {
   return (

@@ -5,7 +5,7 @@ import { FaAddressBook } from 'react-icons/fa';
 import { useDispatch, useSelector } from 'react-redux';
 import toast from 'react-hot-toast';
 import { deleteUserAddress } from '../../store/actions';
-import AddAddressForm from './addAddressForm';
+import AddAddressForm from './AddAddressForm.jsx';
 import { DeleteModal } from './DeleteModal.jsx';
 import AddressList from './AddressList.jsx';
 import AddressInfoModal from './AddressInfoModel.jsx';

@@ -5,7 +5,7 @@ import { FaAddressBook, FaEdit, FaTrash } from 'react-icons/fa'
 import { getUserAddresses, deleteUserAddress } from '../../store/actions'
 import Skeleton from '../shared/Skeleton'
 import AddressInfoModal from '../checkout/AddressInfoModel'
-import AddAddressForm from '../checkout/addAddressForm'
+import AddAddressForm from '../checkout/AddAddressForm'
 import { DeleteModal } from '../checkout/DeleteModal'
 
 

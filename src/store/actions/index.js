@@ -37,7 +37,7 @@ export const fetchCategories = () => async (dispatch) => {
             totalPages: data.totalPages,
             lastPage: data.lastPage,
         });
-        dispatch({ type: "IS_ERROR" });
+        dispatch({ type: "CATEGORY_SUCCESS" });
     } catch (error) {
         console.log(error);
         dispatch({ 
@@ -89,7 +89,7 @@ export const increaseCartQuantity =
 
             dispatch({
                 type: "ADD_CART",
-                payload: {...data, quantity: newQuantity + 1 },
+                payload: {...data, quantity: newQuantity },
             });
             localStorage.setItem("cartItems", JSON.stringify(getState().carts.cart));
         } else {
@@ -153,10 +153,18 @@ export const registerNewUser
 };
 
 
-export const logOutUser = (navigate) => (dispatch) => {
-    dispatch({ type:"LOG_OUT" });
-    localStorage.removeItem("auth");
-    navigate("/login");
+export const logOutUser = (navigate) => async (dispatch) => {
+    try {
+        await api.post("/auth/signout");
+    } catch (error) {
+        console.log(error);
+    } finally {
+        dispatch({ type: "LOG_OUT" });
+        localStorage.removeItem("auth");
+        localStorage.removeItem("CHECKOUT_ADDRESS");
+        localStorage.removeItem("client-secret");
+        navigate("/login");
+    }
 };
 
 export const addUpdateUserAddress =
