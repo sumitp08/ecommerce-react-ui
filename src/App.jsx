@@ -1,9 +1,10 @@
-import React, { useState } from 'react'
+import React from 'react'
 import './App.css'
 import Products from './components/products/Products'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import Home from './components/home/Home'
 import Navbar from './components/shared/Navbar'
+import Footer from './components/shared/Footer'
 import About from './components/About'
 import Contact from './components/Contact'
 import { Toaster } from 'react-hot-toast'
@@ -27,43 +28,48 @@ function App() {
   return (
     <React.Fragment>
       <Router>
-        <Navbar />
-        <Routes>
-          <Route path='/' element={ <Home />}/>
-          <Route path='/products' element={ <Products />}/>
-          <Route path='/about' element={ <About />}/>
-          <Route path='/contact' element={ <Contact />}/>
-          <Route path='/cart' element={ <Cart />}/>
-        
-          <Route path='/' element={<PrivateRoute />}>
-            <Route path='/checkout' element={ <Checkout />}/>
-            <Route path='/order-confirm' element={ <PaymentConfirmation />}/>
+        <div className='min-h-screen flex flex-col'>
+          <Navbar />
+          <main className='flex-1'>
+            <Routes>
+              <Route path='/' element={<Home />} />
+              <Route path='/products' element={<Products />} />
+              <Route path='/about' element={<About />} />
+              <Route path='/contact' element={<Contact />} />
+              <Route path='/cart' element={<Cart />} />
 
-            {/* Profile - available to every logged-in role (user, seller, admin) */}
-            <Route path='/profile' element={ <ProfileLayout />}>
-              <Route index element={ <Profile />}/>
-              <Route path='orders' element={ <UserOrders />}/>
-            </Route>
-            <Route path='/profile/order' element={ <Navigate to='/profile/orders' replace />}/>
-          </Route>
+              <Route path='/' element={<PrivateRoute />}>
+                <Route path='/checkout' element={<Checkout />} />
+                <Route path='/order-confirm' element={<PaymentConfirmation />} />
 
-          <Route path='/' element={<PrivateRoute publicPage />}>
-            <Route path='/login' element={ <LogIn />}/>
-            <Route path='/register' element={ <Register />}/>
-          </Route>
+                {/* Profile - available to every logged-in role (user, seller, admin) */}
+                <Route path='/profile' element={<ProfileLayout />}>
+                  <Route index element={<Profile />} />
+                  <Route path='orders' element={<UserOrders />} />
+                </Route>
+                <Route path='/profile/order' element={<Navigate to='/profile/orders' replace />} />
+              </Route>
 
-           <Route path='/' element={<PrivateRoute adminOnly />}>
-            <Route path='/admin' element={ <AdminLayout />}>
-              <Route path='' element={<Dashboard />} />
-              <Route path='products' element={<AdminProducts />} />
-              <Route path='sellers' element={<Sellers />} />
-              <Route path='orders' element={<Orders />} />
-              <Route path='categories' element={<Category />} />
-            </Route>
-          </Route>
-        </Routes>
+              <Route path='/' element={<PrivateRoute publicPage />}>
+                <Route path='/login' element={<LogIn />} />
+                <Route path='/register' element={<Register />} />
+              </Route>
+
+              <Route path='/' element={<PrivateRoute adminOnly />}>
+                <Route path='/admin' element={<AdminLayout />}>
+                  <Route path='' element={<Dashboard />} />
+                  <Route path='products' element={<AdminProducts />} />
+                  <Route path='sellers' element={<Sellers />} />
+                  <Route path='orders' element={<Orders />} />
+                  <Route path='categories' element={<Category />} />
+                </Route>
+              </Route>
+            </Routes>
+          </main>
+          <Footer />
+        </div>
       </Router>
-      <Toaster position='bottom-center'/>
+      <Toaster position='bottom-center' />
     </React.Fragment>
   )
 }
