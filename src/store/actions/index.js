@@ -413,7 +413,7 @@ export const updateOrderStatusFromDashboard =
 };
 
 
-export const dashboardProductsAction = (queryString, isAdmin) => async (dispatch) => {
+export const dashboardProductsAction = (queryString = "pageNumber=0", isAdmin) => async (dispatch) => {
     try {
         dispatch({ type: "IS_FETCHING" });
         const endpoint = isAdmin ? "/admin/products" : "/seller/products";
@@ -430,10 +430,10 @@ export const dashboardProductsAction = (queryString, isAdmin) => async (dispatch
         dispatch({ type: "IS_SUCCESS" });
     } catch (error) {
         console.log(error);
-        dispatch({ 
+        dispatch({
             type: "IS_ERROR",
             payload: error?.response?.data?.message || "Failed to fetch dashboard products",
-         });
+        });
     }
 };
 
@@ -448,7 +448,7 @@ export const updateProductFromDashboard =
         reset();
         setLoader(false);
         setOpen(false);
-        await dispatch(dashboardProductsAction());
+        await dispatch(dashboardProductsAction("pageNumber=0", isAdmin));
     } catch (error) {
         toast.error(error?.response?.data?.description || "Product update failed");
      
@@ -468,7 +468,7 @@ export const addNewProductFromDashboard =
             toast.success("Product created successfully");
             reset();
             setOpen(false);
-            await dispatch(dashboardProductsAction());
+            await dispatch(dashboardProductsAction("pageNumber=0", isAdmin));
         } catch (error) {
             console.error(err);
             toast.error(err?.response?.data?.description || "Product creation failed");
@@ -486,7 +486,7 @@ export const deleteProduct =
         toast.success("Product deleted successfully");
         setLoader(false);
         setOpenDeleteModal(false);
-        await dispatch(dashboardProductsAction());
+        await dispatch(dashboardProductsAction("pageNumber=0", isAdmin));
     } catch (error) {
         console.log(error);
         toast.error(
@@ -505,7 +505,7 @@ export const updateProductImageFromDashboard =
         toast.success("Image upload successful");
         setLoader(false);
         setOpen(false);
-        await dispatch(dashboardProductsAction());
+        await dispatch(dashboardProductsAction("pageNumber=0", isAdmin));
     } catch (error) {
         toast.error(error?.response?.data?.description || "Product Image upload failed");
      

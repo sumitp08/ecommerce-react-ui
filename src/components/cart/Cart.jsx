@@ -1,76 +1,65 @@
 import { MdArrowBack, MdShoppingCart } from "react-icons/md";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import ItemContent from "./ItemContent";
 import CartEmpty from "./CartEmpty";
 import { formatPrice } from "../../utils/FormatPrice";
 
 const Cart = () => {
-    const dispatch = useDispatch();
     const { cart } = useSelector((state) => state.carts);
-    const newCart = { ...cart };
 
-    newCart.totalPrice = cart?.reduce(
-        (acc, cur) => acc + Number(cur?.specialPrice) * Number(cur?.quantity), 0
+    const totalPrice = cart?.reduce(
+        (acc, cur) => acc + Number(cur?.specialPrice ?? cur?.price ?? 0) * Number(cur?.quantity ?? 0),
+        0
     );
 
     if (!cart || cart.length === 0) return <CartEmpty />;
 
     return (
-        <div className="lg:px-14 sm:px-8 px-4 py-10">
-            <div className="flex flex-col items-center mb-12">
-                <h1 className="text-4xl font-bold text-gray-900 flex items-center gap-3">
-                  <MdShoppingCart size={36} className="text-gray-700" />
+        <div className="max-w-7xl mx-auto lg:px-10 sm:px-6 px-4 py-10">
+            <div className="flex flex-col items-center text-center mb-10">
+                <h1 className="font-montserrat text-3xl font-bold text-slate-900 flex items-center gap-3">
+                    <MdShoppingCart size={32} className="text-blue-600" />
                     Your Cart
                 </h1>
-                <p className="text-lg text-gray-600 mt-2">All your selected items</p>
+                <p className="text-slate-500 text-sm mt-1">
+                    Review your selected items before checkout
+                </p>
             </div>
 
-            <div className="grid md:grid-cols-5 grid-cols-4 gap-4 pb-2 font-semibold items-center">
-                <div className="md:col-span-2 justify-self-start text-lg text-slate-800 lg:ps-4">
-                    Product
-                </div>
-
-                <div className="justify-self-center text-lg text-slate-800">
-                    Price
-                </div>
-
-                <div className="justify-self-center text-lg text-slate-800">
-                    Quantity
-                </div>
-
-                <div className="justify-self-center text-lg text-slate-800">
-                    Total
-                </div>
+            <div className="hidden md:grid grid-cols-5 gap-4 px-5 pb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <div className="col-span-2">Product</div>
+                <div className="text-center">Price</div>
+                <div className="text-center">Quantity</div>
+                <div className="text-center">Total</div>
             </div>
 
-            <div>
-                {cart && cart.length > 0 &&
-                    cart.map((item, i) => <ItemContent key={i} {...item}/>)}
+            <div className="space-y-4">
+                {cart.map((item) => (
+                    <ItemContent key={item.productId} {...item} />
+                ))}
             </div>
 
-            <div className="border-t-[1.5px] border-slate-200 py-4 flex sm:flex-row sm:px-0 px-2 flex-col sm:justify-between gap-4">
-                <div></div>
-                <div className="flex text-sm gap-1 flex-col">
-                    <div className="flex justify-between w-full md:text-lg text-sm font-semibold">
+            <div className="mt-8 flex justify-end">
+                <div className="w-full sm:w-[360px] bg-white border border-slate-200/80 rounded-2xl p-6 shadow-card space-y-4">
+                    <div className="flex justify-between text-base font-bold text-slate-900">
                         <span>Subtotal</span>
-                        <span>{formatPrice(newCart?.totalPrice)}</span>
+                        <span>{formatPrice(totalPrice)}</span>
                     </div>
-
-                    <p className="text-slate-500">
-                        Taxes and shipping calculated at checkout
+                    <p className="text-xs text-slate-500">
+                        Taxes and shipping are calculated at checkout.
                     </p>
-
-                    <Link className="w-full flex justify-end" to="/checkout">
-                    <button
-                        onClick={() => {}}
-                        className="font-semibold w-[300px] py-2 px-4 rounded-xs bg-custom-blue text-white flex items-center justify-center gap-2 hover:text-gray-300 transition duration-500">
-                        <MdShoppingCart size={20} />
-                        Checkout
-                    </button>
+                    <Link
+                        to="/checkout"
+                        className="w-full bg-button-gradient text-white font-semibold py-3 rounded-xl shadow-md hover:opacity-95 transition-all flex items-center justify-center gap-2"
+                    >
+                        <MdShoppingCart size={18} />
+                        Proceed to Checkout
                     </Link>
-
-                    <Link className="flex gap-2 items-center mt-2 text-slate-500" to="/products">
+                    <Link
+                        to="/products"
+                        className="flex items-center justify-center gap-2 text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors pt-1"
+                    >
                         <MdArrowBack />
                         <span>Continue Shopping</span>
                     </Link>

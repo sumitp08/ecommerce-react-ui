@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { HiOutlineTrash } from "react-icons/hi";
 import SetQuantity from "./SetQuantity";
@@ -26,33 +25,9 @@ const ItemContent = ({
     const [currentQuantity, setCurrentQuantity] = useState(quantity);
     const dispatch = useDispatch();
 
-    // Handle both full URLs and image filenames
     const imageUrl = image?.startsWith("http")
         ? image
         : `${import.meta.env.VITE_BACK_END_URL}/images/${image}`;
-
-    const handleQtyIncrease = (cartItems) => {
-        dispatch(
-            increaseCartQuantity(
-                cartItems,
-                toast,
-                currentQuantity,
-                setCurrentQuantity
-            )
-        );
-    };
-
-    const handleQtyDecrease = (cartItems) => {
-        if (currentQuantity > 1) {
-            const newQuantity = currentQuantity - 1;
-            setCurrentQuantity(newQuantity);
-            dispatch(decreaseCartQuantity(cartItems, newQuantity));
-        }
-    };
-
-    const removeItemFromCart = (cartItems) => {
-        dispatch(removeFromCart(cartItems, toast));
-    };
 
     const cartItem = {
         image,
@@ -66,42 +41,53 @@ const ItemContent = ({
         cartId,
     };
 
+    const handleQtyIncrease = (item) => {
+        dispatch(increaseCartQuantity(item, toast, currentQuantity, setCurrentQuantity));
+    };
+
+    const handleQtyDecrease = (item) => {
+        if (currentQuantity > 1) {
+            const newQuantity = currentQuantity - 1;
+            setCurrentQuantity(newQuantity);
+            dispatch(decreaseCartQuantity(item, newQuantity));
+        }
+    };
+
+    const removeItemFromCart = (item) => {
+        dispatch(removeFromCart(item, toast));
+    };
+
+    const unitPrice = Number(specialPrice ?? price ?? 0);
+
     return (
-        <div className="grid md:grid-cols-5 grid-cols-4 md:text-md text-sm gap-4 items-center border border-slate-200 rounded-md lg:px-4 py-4 p-2">
-            <div className="md:col-span-2 justify-self-start flex flex-col gap-2">
-                <div className="flex md:flex-row flex-col lg:gap-4 sm:gap-3 gap-0 items-start">
-                    <h3 className="lg:text-[17px] text-sm font-semibold text-slate-600">
-                        {truncateText(productName)}
+        <div className="grid md:grid-cols-5 grid-cols-1 gap-4 items-center bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-card">
+            <div className="md:col-span-2 flex items-center gap-4">
+                <img
+                    src={imageUrl}
+                    alt={productName}
+                    className="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-xl bg-slate-100 shrink-0"
+                />
+                <div className="min-w-0 space-y-2">
+                    <h3 className="text-sm sm:text-base font-semibold text-slate-900 line-clamp-2">
+                        {truncateText(productName, 50)}
                     </h3>
-                </div>
-
-                <div className="md:w-36 sm:w-24 w-12">
-                    <img
-                        src={imageUrl}
-                        alt={productName}
-                        onError={(e) => {
-                            console.error("Failed to load image:", imageUrl);
-                        }}
-                        className="md:h-36 sm:h-24 h-12 w-full object-cover rounded-md"
-                    />
-
-                    <div className="flex items-start gap-5 mt-3">
-                        <button
-                            onClick={() => removeItemFromCart(cartItem)}
-                            className="flex items-center font-semibold space-x-2 px-4 py-1 text-xs border border-rose-600 text-rose-600 rounded-md hover:bg-red-50 transition-colors duration-200"
-                        >
-                            <HiOutlineTrash size={16} className="text-rose-600" />
-                            Remove
-                        </button>
-                    </div>
+                    <button
+                        onClick={() => removeItemFromCart(cartItem)}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-600 hover:text-rose-700 hover:bg-rose-50 px-2.5 py-1 rounded-lg transition-colors"
+                    >
+                        <HiOutlineTrash size={14} />
+                        Remove
+                    </button>
                 </div>
             </div>
 
-            <div className="justify-self-center lg:text-[17px] text-sm text-slate-600 font-semibold">
-                {formatPrice(Number(specialPrice ?? price))}
+            <div className="flex md:justify-center justify-between text-sm sm:text-base text-slate-600 font-medium">
+                <span className="md:hidden text-slate-400">Price</span>
+                <span>{formatPrice(unitPrice)}</span>
             </div>
 
-            <div className="justify-self-center">
+            <div className="flex md:justify-center justify-between items-center">
+                <span className="md:hidden text-sm text-slate-400">Quantity</span>
                 <SetQuantity
                     quantity={currentQuantity}
                     cardCounter={true}
@@ -110,10 +96,9 @@ const ItemContent = ({
                 />
             </div>
 
-            <div className="justify-self-center lg:text-[17px] text-sm text-slate-600 font-semibold">
-                {formatPrice(
-                    Number(currentQuantity) * Number(specialPrice ?? price)
-                )}
+            <div className="flex md:justify-center justify-between text-sm sm:text-base text-slate-900 font-bold">
+                <span className="md:hidden text-slate-400 font-medium">Total</span>
+                <span>{formatPrice(Number(currentQuantity) * unitPrice)}</span>
             </div>
         </div>
     );

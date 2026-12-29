@@ -1,4 +1,5 @@
 import { Skeleton } from '@mui/material';
+import { formatPrice } from '../../utils/FormatPrice';
 import { PaymentElement, useElements, useStripe } from '@stripe/react-stripe-js'
 import React from 'react'
 import { useState } from 'react';
@@ -51,8 +52,7 @@ const PaymentForm = ({ clientSecret, totalPrice }) => {
             <button
                 className='text-white w-full px-5 py-[10px] bg-black mt-2 rounded-md font-bold disabled:opacity-50 disabled:animate-pulse'
                 disabled={!stripe || isLoading}>
-                    {!isLoading ? `Pay $${Number(totalPrice).toFixed(2)}`
-                            : "Processing"}
+                    {!isLoading ? `Pay ${formatPrice(Number(totalPrice || 0))}` : "Processing..."}
             </button>
             </>
         )}

@@ -1,26 +1,25 @@
-import { Icon } from '@mui/material';
 import React from 'react'
 import { formatRevenue } from '../../../utils/FormatPrice';
 
 const DashboardOverview = ({ title, amount, Icon, revenue = false }) => {
-  
-  const convertedAmount = revenue ? Number(amount).toFixed(2) : amount;
+    const convertedAmount = revenue ? Number(amount || 0).toFixed(2) : (amount ?? 0);
 
     return (
-    <>
-    <div className='xl:w-80 w-full space-y-4 text-center md:text-start px-5 py-8'>
-        <div className='flex md:justify-start justify-center items-center gap-2'>
-            <h3 className='uppercase text-2xl text-slate-700 font-semibold'>{title}</h3>
-            <Icon className='text-slate-800 text-2xl' />
+        <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-card flex items-center justify-between gap-4">
+            <div className="space-y-1">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    {title}
+                </p>
+                <h2 className="font-montserrat text-2xl sm:text-3xl font-bold text-slate-900">
+                    {revenue ? "₹" : ""}
+                    {revenue ? formatRevenue(convertedAmount) : convertedAmount}
+                </h2>
+            </div>
+            <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                <Icon className="text-xl" />
+            </div>
         </div>
+    );
+};
 
-        <h1 className='font-bold text-slate-800 text-3xl'>
-            {revenue ? "$" : null}
-            {revenue ? formatRevenue(convertedAmount) : convertedAmount}
-        </h1>
-    </div>
-    </>
-  )
-}
-
-export default DashboardOverview
+export default DashboardOverview;

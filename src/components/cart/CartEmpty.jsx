@@ -2,27 +2,26 @@ import { MdArrowBack, MdShoppingCart } from "react-icons/md";
 import { Link } from "react-router-dom";
 
 const CartEmpty = () => {
- return (
-    <div className="min-h-[800px] flex flex-col items-center justify-center">
-        <div className="flex flex-col items-center">
-            <MdShoppingCart size={80} className="mb-4 text-slate-500"/>
-            <div className="text-3xl font-bold text-slate-700">
+    return (
+        <div className="min-h-[65vh] flex flex-col items-center justify-center px-4 text-center">
+            <div className="w-20 h-20 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-5">
+                <MdShoppingCart size={40} />
+            </div>
+            <h1 className="font-montserrat text-2xl sm:text-3xl font-bold text-slate-900">
                 Your cart is empty
-            </div>
-            <div className="text-lg text-slate-500 mt-2">
-                Add some products to get started
-            </div>
-        </div>
-        <div className="mt-6">
+            </h1>
+            <p className="text-slate-500 mt-2 max-w-sm">
+                Looks like you haven&apos;t added anything yet. Explore our products to get started.
+            </p>
             <Link
-                to="/"
-                className="flex gap-2 items-center text-blue-500 hover:text-blue-600 transition">
-                    <MdArrowBack size={24} />
-                    <span className="font-medium">Start Shopping</span>
-                </Link>
+                to="/products"
+                className="mt-6 inline-flex items-center gap-2 bg-button-gradient text-white font-semibold px-6 py-2.5 rounded-xl shadow-md hover:opacity-95 transition-all"
+            >
+                <MdArrowBack size={18} />
+                <span>Start Shopping</span>
+            </Link>
         </div>
-    </div>
- )   
-}
+    );
+};
 
 export default CartEmpty;

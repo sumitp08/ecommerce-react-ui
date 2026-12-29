@@ -5,48 +5,48 @@ import { Link, useLocation } from 'react-router-dom'
 import { adminNavigation, sellerNavigation } from '../../utils';
 import classNames from 'classnames';
 
-const Sidebar = ({isProfileLayout = false}) => {
+const Sidebar = () => {
     const pathName = useLocation().pathname;
     const { user } = useSelector((state) => state.auth);
-
     const isAdmin = user && user?.roles?.includes("ROLE_ADMIN");
-
     const sideBarLayout = isAdmin ? adminNavigation : sellerNavigation;
-    
-  return (
-    <div className='flex grow flex-col gap-y-7 overflow-y-auto bg-custom-gradient px-6 pb-4'>
-        <div className='flex h-16 shrink-0 gap-x-3 pt-2'>
-            <FaTachometerAlt className='h-8 w-8 text-indigo-500'/>
-            <h1 className='text-white text-xl font-bold'>
-                {isAdmin ? "Admin Panel" : "Seller Panel"}
-            </h1>
-        </div>
-        <nav className='flex flex-1 flex-col'>
-            <ul role='list' className='flex flex-1 flex-col gap-y-7'>
-                <li>
-                    <ul role='list' className='-mx-2 space-y-4'>
-                        {sideBarLayout.map((item) => (
+
+    return (
+        <div className="flex grow flex-col gap-y-6 overflow-y-auto bg-slate-900 border-r border-slate-800 px-5 py-6">
+            <div className="flex items-center gap-3 px-2">
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-md">
+                    <FaTachometerAlt className="h-4 w-4 text-white" />
+                </div>
+                <h1 className="font-montserrat text-white text-lg font-bold tracking-tight">
+                    {isAdmin ? "Admin Panel" : "Seller Panel"}
+                </h1>
+            </div>
+
+            <nav className="flex flex-1 flex-col">
+                <ul role="list" className="space-y-1.5">
+                    {sideBarLayout.map((item) => {
+                        const isActive = pathName === item.href;
+                        return (
                             <li key={item.name}>
                                 <Link
                                     to={item.href}
                                     className={classNames(
-                                        pathName === item.href
-                                            ? "bg-custom-blue text-white"
-                                            : "text-gray-400 hover:bg-gray-800 hover:text-white",
-                                        "group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6"
-                                    )}>
-
-                                        <item.icon className='text-2xl'/>
-                                        {item.name}
+                                        isActive
+                                            ? "bg-button-gradient text-white shadow-md"
+                                            : "text-slate-400 hover:bg-slate-800/80 hover:text-white",
+                                        "group flex items-center gap-x-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all duration-150"
+                                    )}
+                                >
+                                    <item.icon className="text-lg shrink-0" />
+                                    {item.name}
                                 </Link>
                             </li>
-                        ))}
-                    </ul>
-                </li>
-            </ul>
-        </nav>
-    </div>
-  )
-}
+                        );
+                    })}
+                </ul>
+            </nav>
+        </div>
+    );
+};
 
-export default Sidebar
+export default Sidebar;

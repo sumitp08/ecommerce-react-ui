@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 import { FaIdBadge, FaUserShield } from 'react-icons/fa'
 import { MdOutlineEmail } from 'react-icons/md'
+import BecomeSellerCard from './BecomeSellerCard'
 import ProfileAddresses from './ProfileAddresses'
 
 const ROLE_STYLES = {
@@ -73,6 +74,9 @@ const Profile = () => {
                 </Link>
             )}
         </div>
+
+        {/* Become a Seller application card (visible to ROLE_USER only) */}
+        <BecomeSellerCard isSeller={isSeller} isAdmin={isAdmin} />
 
         {/* Saved addresses */}
         <ProfileAddresses />
