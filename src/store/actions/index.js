@@ -293,18 +293,25 @@ export const getUserCart = () => async (dispatch, getState) => {
 };
 
 
-export const createStripePaymentSecret 
-    = (sendData) => async (dispatch, getState) => {
-        try {
-            dispatch({ type: "IS_FETCHING" });
-            const { data } = await api.post("/order/stripe-client-secret", sendData);
-            dispatch({ type: "CLIENT_SECRET", payload: data });
-              localStorage.setItem("client-secret", JSON.stringify(data));
-              dispatch({ type: "IS_SUCCESS" });
-        } catch (error) {
-            console.log(error);
-            toast.error(error?.response?.data?.message || "Failed to create client secret");
-        }
+export const createStripePaymentSecret =
+  (sendData, toast) => async (dispatch) => {
+    try {
+      dispatch({ type: "IS_FETCHING" });
+      const { data } = await api.post("/order/stripe-client-secret", sendData);
+      dispatch({ type: "CLIENT_SECRET", payload: data });
+      localStorage.setItem("client-secret", JSON.stringify(data));
+      dispatch({ type: "IS_SUCCESS" });
+    } catch (error) {
+      console.log(error);
+      toast?.error(
+        error?.response?.data?.message || "Failed to create client secret"
+      );
+      dispatch({
+        type: "IS_ERROR",
+        payload:
+          error?.response?.data?.message || "Failed to create client secret",
+      });
+    }
 };
 
 
@@ -443,7 +450,13 @@ export const updateProductFromDashboard =
     try {
         setLoader(true);
         const endpoint = isAdmin ? "/admin/products/" : "/seller/products/";
-        await api.put(`${endpoint}${sendData.id}`, sendData);
+        const cleanedData = {
+                ...sendData,
+                price: Number(sendData.price),
+                discount: sendData.discount ? Number(sendData.discount) : 0,
+                specialPrice: sendData.specialPrice ? Number(sendData.specialPrice) : undefined,
+        };
+        await api.put(`${endpoint}${sendData.id}`, cleanedData);
         toast.success("Product update successful");
         reset();
         setLoader(false);
@@ -458,24 +471,31 @@ export const updateProductFromDashboard =
 
 
 export const addNewProductFromDashboard = 
-    (sendData, toast, reset, setLoader, setOpen, isAdmin) => async(dispatch, getState) => {
+    (sendData, toast, reset, setLoader, setOpen, isAdmin) => async (dispatch, getState) => {
         try {
             setLoader(true);
             const endpoint = isAdmin ? "/admin/categories/" : "/seller/categories/";
-            await api.post(`${endpoint}${sendData.categoryId}/product`,
-                sendData
-            );
+
+            const cleanedData = {
+                ...sendData,
+                price: Number(sendData.price),
+                discount: sendData.discount ? Number(sendData.discount) : 0,
+                specialPrice: sendData.specialPrice ? Number(sendData.specialPrice) : undefined,
+            };
+
+            await api.post(`${endpoint}${sendData.categoryId}/product`, cleanedData);
+
             toast.success("Product created successfully");
             reset();
             setOpen(false);
             await dispatch(dashboardProductsAction("pageNumber=0", isAdmin));
         } catch (error) {
-            console.error(err);
-            toast.error(err?.response?.data?.description || "Product creation failed");
+            console.error(error);
+            toast.error(error?.response?.data?.description || "Product creation failed");
         } finally {
             setLoader(false);
         }
-    }
+    };
 
 export const deleteProduct = 
     (setLoader, productId, toast, setOpenDeleteModal, isAdmin) => async (dispatch, getState) => {
