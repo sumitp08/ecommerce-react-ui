@@ -451,10 +451,10 @@ export const updateProductFromDashboard =
         setLoader(true);
         const endpoint = isAdmin ? "/admin/products/" : "/seller/products/";
         const cleanedData = {
-                ...sendData,
-                price: Number(sendData.price),
-                discount: sendData.discount ? Number(sendData.discount) : 0,
-                specialPrice: sendData.specialPrice ? Number(sendData.specialPrice) : undefined,
+            ...sendData,
+            price: Number(sendData.price),
+            discount: sendData.discount ? Number(sendData.discount) : 0,
+            specialPrice: sendData.specialPrice ? Number(sendData.specialPrice) : 0,
         };
         await api.put(`${endpoint}${sendData.id}`, cleanedData);
         toast.success("Product update successful");
@@ -480,7 +480,7 @@ export const addNewProductFromDashboard =
                 ...sendData,
                 price: Number(sendData.price),
                 discount: sendData.discount ? Number(sendData.discount) : 0,
-                specialPrice: sendData.specialPrice ? Number(sendData.specialPrice) : undefined,
+                specialPrice: sendData.specialPrice ? Number(sendData.specialPrice) : 0,
             };
 
             await api.post(`${endpoint}${sendData.categoryId}/product`, cleanedData);
